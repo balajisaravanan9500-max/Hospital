@@ -9,7 +9,9 @@
         "-S",
         "localhost:8000"
       ],
-      "cwd": "${workspaceFolder}/hospital/hospital",
+ "options": {
+    "cwd": "${workspaceFolder}/hospital/hospital"
+},
       "isBackground": true,
       "problemMatcher": {
         "pattern": {
