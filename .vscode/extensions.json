@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    "felixbecker.php-intellisense",
+    "felixbecker.php-pack",
+    "junstyle.php-cs-fixer",
+    "bmewburn.vscode-intelephense-client",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "steoates.autoimport",
+    "ecmel.vscode-html-css",
+    "formulahendry.code-runner",
+    "vscode-icons-team.vscode-icons",
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "humao.rest-client"
+  ]
+}

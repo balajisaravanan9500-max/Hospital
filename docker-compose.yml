@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hms_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hms
+      MYSQL_USER: hms_user
+      MYSQL_PASSWORD: hms_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./hospital/hospital/SQL\ File/hms.sql:/docker-entrypoint-initdb.d/hms.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  php:
+    image: php:8.2-apache
+    container_name: hms_php
+    ports:
+      - "80:80"
+    volumes:
+      - ./hospital/hospital:/var/www/html
+    environment:
+      DB_SERVER: mysql
+      DB_USER: root
+      DB_PASS: root
+      DB_NAME: hms
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "docker-php-ext-install mysqli &&
+             a2enmod rewrite &&
+             apache2-foreground"
+
+volumes:
+  mysql_data:

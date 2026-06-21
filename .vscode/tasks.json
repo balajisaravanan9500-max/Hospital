@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 Start PHP Development Server",
+      "type": "shell",
+      "command": "php",
+      "args": [
+        "-S",
+        "localhost:8000"
+      ],
+      "cwd": "${workspaceFolder}/hospital/hospital",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^\\[.*\\] Development Server",
+          "endsPattern": "^.*Listening on.*"
+        }
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "📁 Open in Browser (Frontend)",
+      "type": "shell",
+      "command": "Start-Process",
+      "args": [
+        "http://localhost:8000/"
+      ],
+      "windows": {
+        "command": "start"
+      },
+      "dependsOn": "🚀 Start PHP Development Server"
+    },
+    {
+      "label": "👤 Open Admin Panel",
+      "type": "shell",
+      "command": "Start-Process",
+      "args": [
+        "http://localhost:8000/hms/admin/"
+      ],
+      "windows": {
+        "command": "start"
+      }
+    },
+    {
+      "label": "🏥 Open Doctor Panel",
+      "type": "shell",
+      "command": "Start-Process",
+      "args": [
+        "http://localhost:8000/hms/doctor/"
+      ],
+      "windows": {
+        "command": "start"
+      }
+    },
+    {
+      "label": "🔧 Setup XAMPP + Database",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/setup.ps1"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🔗 MySQL Connection Test",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "$con = New-Object MySql.Data.MySqlClient.MySqlConnection; $con.ConnectionString = 'server=localhost;user=root;password=;database=hms'; try { $con.Open(); Write-Host 'Connected to MySQL!' -ForegroundColor Green; $con.Close() } catch { Write-Host 'Connection failed: $_' -ForegroundColor Red }"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      }
+    }
+  ]
+}

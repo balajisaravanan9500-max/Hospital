@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PHP: Listen for XDebug",
+      "type": "php",
+      "request": "listen",
+      "port": 9003,
+      "runtimeArgs": ["-dxdebug.mode=debug", "-dxdebug.start_with_request=yes"],
+      "pathMapping": {
+        "/var/www/html": "${workspaceFolder}/hospital/hospital"
+      },
+      "xdebugSettings": {
+        "max_data": 65535,
+        "show_hidden": 1,
+        "max_children": 100
+      }
+    },
+    {
+      "name": "PHP: Start Built-in Server",
+      "type": "php",
+      "request": "launch",
+      "program": "${workspaceFolder}/hospital/hospital/hms/include/config.php",
+      "runtimeArgs": [
+        "-S",
+        "localhost:8000",
+        "-t",
+        "${workspaceFolder}/hospital/hospital"
+      ],
+      "port": 9003,
+      "pathMapping": {
+        "/": "${workspaceFolder}/hospital/hospital/"
+      }
+    }
+  ],
+  "compounds": []
+}
